@@ -130,11 +130,11 @@ header .wrap{padding:calc(18px + env(safe-area-inset-top)) 0 12px;gap:8px}
 <h2>축령산의 깊은 곳에서,<br>맑음을 담다</h2>
 <p class="big" aria-label="지하 300미터"><span id="count">300</span><small>m</small></p>
 <div class="cols"><p>자연이 걸러낸 지하 300미터 심층암반수</p><p>깔끔한 맛, 부드러운 목넘김</p></div>
-<div class="window rv"><img src="images/mountain.jpg" alt="구름이 걸린 푸른 산" loading="lazy"></div>
+<div class="window rv"><img src="images/mountain.jpg" alt="구름이 걸린 푸른 산"></div>
 </div></section>
 
 <section id="brand" class="tint"><div class="wrap split">
-<div class="photo leaf rv"><img src="images/leaf-bottle.jpg" alt="나뭇잎 사이에 놓인 제로투제로 생수병" loading="lazy"></div>
+<div class="photo leaf rv"><img src="images/leaf-bottle.jpg" alt="나뭇잎 사이에 놓인 제로투제로 생수병"></div>
 <div class="rv">
 <div class="eyebrow">OUR PHILOSOPHY</div>
 <h2>가족을 생각하는 물,<br>자연을 생각하는 선택.</h2>
@@ -170,7 +170,7 @@ header .wrap{padding:calc(18px + env(safe-area-inset-top)) 0 12px;gap:8px}
 <a class="btn" href="https://link.coupang.com/a/inWISg0WZM" target="_blank" rel="noopener">쿠팡에서 구매</a>
 </div>
 </div>
-<div class="photo rv"><img src="images/bottle.jpg" alt="대리석 위에 민트와 함께 놓인 무라벨 생수병" loading="lazy"></div>
+<div class="photo rv"><img src="images/bottle.jpg" alt="대리석 위에 민트와 함께 놓인 무라벨 생수병"></div>
 </div></section>
 
 <section id="contact" class="deep center"><div class="wrap rv">
@@ -197,6 +197,16 @@ const count=document.getElementById('count');
 if(!still)new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();let t0;
   requestAnimationFrame(function tick(t){t0??=t;const p=Math.min(1,(t-t0)/1500);count.textContent=Math.round(300*(1-(1-p)**3));if(p<1)requestAnimationFrame(tick)})},{threshold:.5}).observe(count);
 if(location.protocol.startsWith('http'))document.querySelector('.video').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/jXzfglk-MMA" title="제로투제로 홍보영상" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+// 메뉴 이동: 고정 헤더 바로 아래에 각 구간의 첫 내용이 오도록 여백 계산
+const setAnchors=()=>{
+  const h=document.querySelector('header').getBoundingClientRect().bottom;
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    const t=document.querySelector(a.hash);if(!t)return;
+    const pad=parseFloat(getComputedStyle(t).paddingTop);
+    t.style.scrollMarginTop=(h-Math.max(0,pad-24))+'px';
+  });
+};
+addEventListener('resize',setAnchors);setAnchors();document.fonts.ready.then(setAnchors);
 </script>
 </body>
 </html>

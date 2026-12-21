@@ -177,7 +177,7 @@ h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.35}
 </section>
 
 <section><div class="wrap say">
-<div class="photo rv"><img src="images/family.jpg" alt="풀밭에서 물병을 들고 함께 웃는 가족 (연출 이미지)" loading="lazy"></div>
+<div class="photo rv"><img src="images/family.jpg" alt="풀밭에서 물병을 들고 함께 웃는 가족 (연출 이미지)"></div>
 <div class="rv">
 <p class="bubble">엄마, 이 물은<br>지구에도 좋대!</p>
 </div>
@@ -215,7 +215,7 @@ h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.35}
 <li>꾸밈은 덜고, 식탁에 두고 싶은 모습만 남겼습니다.</li>
 </ul>
 </div>
-<div class="photo rv"><img src="images/leaf-bottle.jpg" alt="나뭇잎 사이에 놓인 제로투제로 생수병" loading="lazy"></div>
+<div class="photo rv"><img src="images/leaf-bottle.jpg" alt="나뭇잎 사이에 놓인 제로투제로 생수병"></div>
 </div></section>
 
 <section><div class="wrap">
@@ -288,6 +288,16 @@ if(location.protocol.startsWith('http')){
   const link=document.querySelector('a[href*="youtu.be"]:has(img)');
   if(link.classList.contains('film')){box.className='film';link.replaceWith(box)}else{box.style.height='100%';link.replaceWith(box)}
 }
+// 메뉴 이동: 고정 헤더 바로 아래에 각 구간의 첫 내용이 오도록 여백 계산
+const setAnchors=()=>{
+  const h=document.querySelector('header').getBoundingClientRect().bottom;
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    const t=document.querySelector(a.hash);if(!t)return;
+    const pad=parseFloat(getComputedStyle(t).paddingTop);
+    t.style.scrollMarginTop=(h-Math.max(0,pad-24))+'px';
+  });
+};
+addEventListener('resize',setAnchors);setAnchors();document.fonts.ready.then(setAnchors);
 </script>
 </body>
 </html>
