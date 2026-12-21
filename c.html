@@ -259,6 +259,12 @@ const setAnchors=()=>{
   });
 };
 addEventListener('resize',setAnchors);setAnchors();document.fonts.ready.then(setAnchors);
+// 메뉴 이동은 주소와 방문 기록을 바꾸지 않고 스크롤만 함
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]'),t=a&&document.querySelector(a.hash);
+  if(!t)return;
+  e.preventDefault();t.tabIndex=-1;t.focus({preventScroll:true});t.scrollIntoView();
+});
 </script>
 </body>
 </html>

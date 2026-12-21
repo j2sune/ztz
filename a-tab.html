@@ -225,10 +225,11 @@ const count=document.getElementById('count');
 if(!still)new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();let t0;
   requestAnimationFrame(function tick(t){t0??=t;const p=Math.min(1,(t-t0)/1500);count.textContent=Math.round(300*(1-(1-p)**3));if(p<1)requestAnimationFrame(tick)})},{threshold:.5}).observe(count);
 if(location.protocol.startsWith('http'))document.querySelector('.video').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/jXzfglk-MMA" title="제로투제로 홍보영상" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-// 풀페이지 탭: 주소의 # 값에 해당하는 화면 하나만 보여줌 (뒤로가기 가능)
+// 풀페이지 탭: 선택한 화면 하나만 보여줌 (주소와 방문 기록은 바꾸지 않음)
+let current=location.hash;
 const tabs=[...document.querySelectorAll('main>section')],menu=[...document.querySelectorAll('nav a')],next=document.querySelector('.next'),foot=document.querySelector('footer');
 function show(move){
-  const i=Math.max(0,tabs.findIndex(t=>'#'+t.id===location.hash));
+  const i=Math.max(0,tabs.findIndex(t=>'#'+t.id===current));
   tabs.forEach((t,n)=>t.hidden=n!==i);
   menu.forEach((a,n)=>n===i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const last=i===tabs.length-1;
@@ -240,7 +241,10 @@ function show(move){
   if(move)tabs[i].focus({preventScroll:true});
 }
 tabs.forEach(t=>t.tabIndex=-1);
-addEventListener('hashchange',()=>show(true));
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a)return;
+  e.preventDefault();current=a.hash==='#main'?current:a.hash;show(true);
+});
 requestAnimationFrame(()=>show(false));
 </script>
 </body>
