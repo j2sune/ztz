@@ -95,43 +95,22 @@ footer{padding:36px 0;font-size:13px;color:var(--muted)}
 @media(max-width:800px){
 header .wrap{padding:calc(18px + env(safe-area-inset-top)) 0 12px;gap:8px}
 }
-/* 풀페이지 탭 */
-html{scroll-behavior:auto}
 [hidden]{display:none!important}
-main{position:relative}
-main>section{min-height:calc(100svh - 65px);padding:40px 0 88px;display:flex;flex-direction:column;justify-content:center;animation:tab .45s ease both}
-main>section:focus{outline:0}
-@keyframes tab{from{opacity:0;translate:0 14px}}
+.tab{animation:tab .4s ease both}
+@keyframes tab{from{opacity:0}}
+.tab:not(#home)>section{min-height:calc(100svh - 190px);display:flex;flex-direction:column;justify-content:center}
 nav a[aria-current]{color:var(--green);box-shadow:inset 0 -2px var(--green)}
-.next{position:absolute;right:20px;bottom:22px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:9px 20px;font-size:14px;font-weight:600;text-decoration:none}
-.hero .photo,.shop .photo{max-height:calc(100svh - 200px);justify-self:center;max-width:100%}
-.leaf{max-height:calc(100svh - 200px);width:auto;height:min(600px,calc(100svh - 200px))}
-.big{font-size:clamp(90px,min(22vw,28vh),260px)}
-.window{height:clamp(180px,28vh,320px);margin-top:28px}
-.video{width:min(100%,calc((100svh - 320px)*16/9));min-width:min(100%,320px);margin-inline:auto}
-@media(max-width:800px){
-header .wrap{padding-bottom:6px}
-nav{width:100%;overflow-x:auto;white-space:nowrap;gap:18px;scrollbar-width:none}
-main>section{min-height:calc(100svh - 110px);padding-top:28px;justify-content:flex-start}
-.hero .photo,.shop .photo{max-height:none}
-.leaf{width:100%;height:auto;max-width:280px}
-}
-@media(min-width:801px){
-#source{padding:24px 0 72px}
-#source h2{font-size:clamp(26px,5vh,40px);margin-bottom:8px}
-#source .big{font-size:clamp(80px,21vh,220px);margin:4px 0}
-#source .window{height:clamp(130px,22vh,300px);margin-top:18px}
-}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 <header><div class="wrap">
 <a class="logo" href="#main">ZERO TO ZERO</a>
-<nav aria-label="주 메뉴"><a href="#home">홈</a><a href="#eco">친환경</a><a href="#source">수원지</a><a href="#brand">브랜드</a><a href="#values">가치</a><a href="#film">영상</a><a href="#shop">구매하기</a><a href="#contact">제휴 문의</a></nav>
+<nav aria-label="주 메뉴"><a href="#home">홈</a><a href="#shop">구매하기</a><a href="#contact">제휴 문의</a></nav>
 </div></header>
 <main id="main">
-<section class="hero" id="home"><div class="wrap split">
+<div class="tab" id="home">
+<section class="hero"><div class="wrap split">
 <div>
 <p class="pure" lang="en">Pure by Nature.</p>
 <h1>엄마, 이 물은<br><em>지구에도 좋대!</em></h1>
@@ -172,7 +151,7 @@ main>section{min-height:calc(100svh - 110px);padding-top:28px;justify-content:fl
 </div>
 </div></section>
 
-<section id="values"><div class="wrap">
+<section><div class="wrap">
 <div class="eyebrow">OUR VALUES</div>
 <h2>한 병에 담은 세 가지</h2>
 <article class="row rv"><small>01 / WATER</small><h3>맑고 부드러운 물</h3><p>언제 마셔도 깔끔하고 부드럽게.</p></article>
@@ -187,6 +166,9 @@ main>section{min-height:calc(100svh - 110px);padding-top:28px;justify-content:fl
 <p class="note">영상이 보이지 않나요? <a href="https://youtu.be/jXzfglk-MMA" target="_blank" rel="noopener">유튜브에서 보기</a></p>
 </div></section>
 
+</div>
+
+<div class="tab">
 <section id="shop" class="shop"><div class="wrap split">
 <div class="rv">
 <div class="eyebrow">OFFICIAL SHOP</div>
@@ -200,6 +182,9 @@ main>section{min-height:calc(100svh - 110px);padding-top:28px;justify-content:fl
 <div class="photo rv"><img src="images/bottle.jpg" alt="대리석 위에 민트와 함께 놓인 무라벨 생수병"></div>
 </div></section>
 
+</div>
+
+<div class="tab">
 <section id="contact" class="deep center"><div class="wrap rv">
 <div class="eyebrow">PARTNERSHIP</div>
 <h2>제로투제로와 함께할 곳을 찾습니다.</h2>
@@ -210,7 +195,7 @@ main>section{min-height:calc(100svh - 110px);padding-top:28px;justify-content:fl
 </div>
 <p style="margin-top:14px">zerotozero0606@gmail.com</p>
 </div></section>
-<a class="next" href="#eco">친환경 →</a>
+</div>
 </main>
 <footer><div class="wrap">
 <p>ZERO TO ZERO · PREMIUM WATER · © 2026 ZERO TO ZERO</p>
@@ -225,27 +210,21 @@ const count=document.getElementById('count');
 if(!still)new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();let t0;
   requestAnimationFrame(function tick(t){t0??=t;const p=Math.min(1,(t-t0)/1500);count.textContent=Math.round(300*(1-(1-p)**3));if(p<1)requestAnimationFrame(tick)})},{threshold:.5}).observe(count);
 if(location.protocol.startsWith('http'))document.querySelector('.video').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/jXzfglk-MMA" title="제로투제로 홍보영상" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-// 풀페이지 탭: 선택한 화면 하나만 보여줌 (주소와 방문 기록은 바꾸지 않음)
-let current=location.hash;
-const tabs=[...document.querySelectorAll('main>section')],menu=[...document.querySelectorAll('nav a')],next=document.querySelector('.next'),foot=document.querySelector('footer');
-function show(move){
-  const i=Math.max(0,tabs.findIndex(t=>'#'+t.id===current));
-  tabs.forEach((t,n)=>t.hidden=n!==i);
+// 탭: 홈 / 구매하기 / 제휴 문의 (주소와 방문 기록은 바꾸지 않음)
+const tabs=[...document.querySelectorAll('.tab')],menu=[...document.querySelectorAll('nav a')],foot=document.querySelector('footer');
+function show(hash){
+  const target=document.querySelector(hash)||tabs[0],tab=target.closest('.tab')||tabs[0],i=tabs.indexOf(tab);
+  tabs.forEach(t=>t.hidden=t!==tab);
   menu.forEach((a,n)=>n===i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  const last=i===tabs.length-1;
-  next.href='#'+tabs[last?0:i+1].id;
-  next.textContent=last?'처음으로 ↑':menu[i+1].textContent+' →';
-  foot.hidden=!last;
-  menu[i].scrollIntoView({block:'nearest',inline:'center'});
-  scrollTo({top:0,behavior:'instant'});
-  if(move)tabs[i].focus({preventScroll:true});
+  // 탭 첫 화면은 맨 위로, 홈 안의 구간 버튼은 해당 구간으로
+  if(target===tab||target===tab.firstElementChild)scrollTo({top:0,behavior:'instant'});
+  else scrollTo({top:target.getBoundingClientRect().top+scrollY-document.querySelector('header').offsetHeight,behavior:'instant'});
 }
-tabs.forEach(t=>t.tabIndex=-1);
 document.addEventListener('click',e=>{
-  const a=e.target.closest('a[href^="#"]');if(!a)return;
-  e.preventDefault();current=a.hash==='#main'?current:a.hash;show(true);
+  const a=e.target.closest('a[href^="#"]');if(!a||a.hash==='#main')return;
+  e.preventDefault();show(a.hash);
 });
-requestAnimationFrame(()=>show(false));
+show(location.hash||'#home');
 </script>
 </body>
 </html>
