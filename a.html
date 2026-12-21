@@ -4,98 +4,93 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZERO TO ZERO | A안 · 샘(Source)</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<title>ZERO TO ZERO | Premium Water</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans:wght@300;600&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
-:root{--bg:#F4F2EA;--ink:#15291F;--muted:#4A5C52;--point:#1F5C43;--sub:#2A6276;--dark:#102A20;--mint:#BFE3C0;--line:#15291f26;
---serif:"Noto Sans KR","Pretendard Variable",sans-serif;--sans:"Pretendard Variable",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+:root{--white:#FFFFFF;--tint:#F2F8F4;--ink:#17211C;--muted:#4F5E56;--green:#0B7A4B;--deep:#0E3B2A;--leaf:#D6F2E1;--blue:#0B5CAD;--line:#17211c1a;
+--sans:"Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;--head:"Noto Sans KR","Pretendard Variable",sans-serif;--en:"Noto Sans","Pretendard Variable",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:16px/1.8 var(--sans);word-break:keep-all;overflow-x:clip}
+body{background:var(--white);color:var(--ink);font:400 17px/1.75 var(--sans);word-break:keep-all;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--sub);outline-offset:3px}
-.dark :focus-visible{outline-color:var(--mint)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.blue :focus-visible,.deep :focus-visible{outline-color:var(--leaf)}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:30;background:#fff;padding:8px 16px}
-.wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
-header{position:sticky;top:0;z-index:20;background:#f4f2eae8;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;min-height:64px;gap:8px}
-.logo{font-family:var(--serif);letter-spacing:.24em;text-decoration:none;font-size:15px}
-nav{display:flex;gap:clamp(12px,3vw,32px);font-size:14px}
-nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
-nav a:hover{border-color:var(--point)}
-.eyebrow{font-size:12px;letter-spacing:.28em;color:var(--sub);font-weight:700;margin-bottom:18px}
-.dark .eyebrow{color:var(--mint)}
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.35}
-h2{font-size:clamp(28px,4.4vw,52px);margin-bottom:24px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:99px;border:1px solid var(--point);color:var(--point);text-decoration:none;font-weight:700;transition:transform .25s,background .25s;background:transparent}
-.btn:hover{transform:translateY(-3px)}
-.btn.fill{background:var(--point);color:#fff}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-section{padding:clamp(80px,11vw,150px) 0}
-/* hero: 아치 프레임(병의 타원 결에서 착안) */
-.hero{padding:clamp(40px,6vw,80px) 0}
-.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(46px,7.4vw,98px);line-height:1.08;letter-spacing:-.02em}
-.hero h1 span{display:block;overflow:hidden}
-.hero h1 i{display:block;font-style:normal;animation:up 1s cubic-bezier(.2,.7,.2,1) both}
-.hero h1 span+span i{animation-delay:.15s;color:var(--point)}
-@keyframes up{from{transform:translateY(105%)}}
-.hero .say{font-family:var(--serif);font-size:clamp(24px,2.8vw,34px);line-height:1.5;margin:32px 0 10px}
-.arch{border-radius:999px 999px 24px 24px;overflow:hidden;position:relative;aspect-ratio:4/5}
-.arch img{width:100%;height:100%;object-fit:cover}
-.hero .arch img{object-position:58% 50%;animation:breathe 14s ease-in-out infinite alternate}
-@keyframes breathe{to{transform:scale(1.07)}}
-/* source: 스크롤 깊이 게이지 */
-.depth{padding:0;height:320vh;position:relative;background:var(--dark);color:#F4F2EA}
-.stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;text-align:center}
-.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1 + var(--p,0)*.25))}
-.shade{position:absolute;inset:0;background:var(--dark);opacity:calc(.62 + var(--p,0)*.36)}
-.steps{position:relative;width:min(760px,calc(100% - 110px));display:grid}
-.steps>div{grid-area:1/1;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
-.steps>div.on{opacity:1;transform:none}
-.steps p{font-size:clamp(17px,2vw,21px)}
-.gauge{position:absolute;right:clamp(16px,4vw,56px);top:18vh;bottom:18vh;width:2px;background:#ffffff3d}
-.gauge i{position:absolute;left:0;top:0;width:100%;height:calc(var(--p,0)*100%);background:var(--mint)}
-.gauge b{position:absolute;right:14px;top:calc(var(--p,0)*100%);translate:0 -50%;font:400 22px var(--serif);white-space:nowrap}
-.split{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,7vw,100px);align-items:center}
-.lines p{font-size:clamp(18px,2vw,22px);padding:14px 0;border-bottom:1px solid var(--line)}
-.leaf{max-width:360px;width:100%;justify-self:center;aspect-ratio:3/5}
-/* values: 큰 행 목록 */
-.row{display:grid;grid-template-columns:120px 1fr 1fr;gap:24px;padding:40px 16px;border-top:1px solid var(--line);align-items:baseline;transition:background .3s,color .3s}
+.wrap{width:min(1080px,calc(100% - 40px));margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:#ffffffeb;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;min-height:64px;gap:6px}
+.logo{font:600 15px var(--en);letter-spacing:.14em;text-decoration:none}
+nav{display:flex;gap:clamp(12px,3vw,32px);font-size:15px;font-weight:500}
+nav a{text-decoration:none;padding:6px 0}nav a:hover{color:var(--green)}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.35;letter-spacing:-.025em}
+h1{font-size:clamp(34px,4.6vw,54px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:20px}
+h3{font-size:21px;font-weight:700}
+.eyebrow{font:600 13px var(--en);letter-spacing:.16em;color:var(--green);margin-bottom:14px}
+.blue .eyebrow,.deep .eyebrow{color:var(--leaf)}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:12px;border:1.5px solid var(--green);color:var(--green);background:transparent;font:600 16px var(--sans);text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.fill{background:var(--green);color:#fff}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+section{padding:clamp(72px,9vw,120px) 0}
+.tint{background:var(--tint)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.photo{border-radius:28px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+/* hero */
+.hero{background:var(--tint);padding:clamp(40px,6vw,72px) 0}
+.hero .photo{aspect-ratio:1;border-radius:200px 28px 28px 28px}
+.hero .photo img{object-position:56% 50%;animation:breathe 14s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.06)}}
+.pure{font:300 clamp(20px,2.2vw,26px) var(--en);color:var(--green);margin-bottom:10px}
+.hero h1{margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--green);background:linear-gradient(transparent 68%,var(--leaf) 0)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:22px}
+.tags li{border-radius:99px;background:#fff;border:1px solid var(--line);padding:4px 14px;font-size:14px;font-weight:500}
+/* eco */
+.center{text-align:center}
+.eco{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px;text-align:left}
+.eco article{background:var(--tint);border-radius:24px;padding:32px 28px;transition:background .3s,transform .3s}
+.eco article:hover{background:var(--leaf);transform:translateY(-6px)}
+.eco strong{display:block;font:300 56px/1.1 var(--en);color:var(--green);margin-bottom:22px;letter-spacing:-.03em}
+.eco p{color:var(--muted);margin-top:8px;font-size:16px}
+/* source (B안 구성) */
+.blue{background:var(--blue);color:#fff}
+.blue h2{font-size:clamp(30px,4.2vw,50px)}
+.big{font:600 clamp(110px,22vw,290px)/1.05 var(--en);letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin:12px 0}
+.big small{font-size:.28em;letter-spacing:0;margin-left:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:clamp(18px,2vw,22px);font-weight:600}
+.window{height:clamp(240px,38vw,470px);border-radius:999px;overflow:hidden;margin-top:44px}
+.window img{width:100%;height:100%;object-fit:cover}
+/* brand & values */
+.leaf{width:100%;max-width:360px;aspect-ratio:3/5;justify-self:center;border-radius:999px}
+.facts{list-style:none;margin-top:24px}
+.facts li{padding:14px 0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:150px 1fr 1fr;gap:20px;align-items:center;padding:28px 12px;border-top:1px solid var(--line);transition:background .25s}
 .row:last-child{border-bottom:1px solid var(--line)}
-.row:hover{background:var(--point);color:#fff}
-.row small{letter-spacing:.2em;font-size:12px}
-.row h3{font-size:clamp(23px,3vw,36px)}
-.video{aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:var(--dark)}
+.row:hover{background:var(--leaf)}
+.row small{font:600 13px var(--en);letter-spacing:.12em;color:var(--green)}
+.row p{color:var(--muted)}
+.video{aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:var(--deep);margin-top:32px}
 .video iframe{width:100%;height:100%;border:0}
-.note{font-size:14px;color:var(--muted);margin-top:16px}
-.shop .split{grid-template-columns:1fr 1fr}
-.shop .arch{aspect-ratio:1}
-.shop .arch img{transition:transform .8s}.shop .arch:hover img{transform:scale(1.05)}
-.dark{background:var(--dark);color:#F4F2EA}
-.contact{text-align:center}
-.tags{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;list-style:none;margin:24px 0}
-.tags li{border:1px solid #bfe3c066;border-radius:99px;padding:6px 18px}
-.contact .btn{border-color:var(--mint);color:var(--mint)}
-.contact .btn.fill{background:var(--mint);color:var(--dark)}
-.contact .btns{justify-content:center}
-footer{padding:40px 0;font-size:13px;color:var(--muted)}
-.js .rv{opacity:0;transform:translateY(36px);transition:opacity .9s,transform .9s}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.shop .photo{aspect-ratio:1}
+.deep{background:var(--deep);color:#fff}
+.deep .btn{border-color:var(--leaf);color:var(--leaf)}
+.deep .btn.fill{background:var(--leaf);color:var(--deep)}
+.deep .btns{justify-content:center}
+.deep .tags{justify-content:center;color:var(--ink);margin-bottom:22px}
+footer{padding:36px 0;font-size:13px;color:var(--muted)}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
 .js .rv.in{opacity:1;transform:none}
-@media(max-width:800px){
-.hero .wrap,.split,.shop .split{grid-template-columns:1fr}
-.row{grid-template-columns:1fr;gap:6px;padding:30px 8px}
-}
-@media(prefers-reduced-motion:reduce){
-html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
-.js .rv{opacity:1;transform:none}
-.depth{height:auto}.stage{position:relative;height:auto;padding:100px 0}.steps>div{grid-area:auto;opacity:1;transform:none;margin:40px 0}.gauge{display:none}
-}
-.eco{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
-.eco article{border:1px solid var(--line);border-radius:24px;padding:32px 28px}
-.eco h3{font-size:22px;color:var(--point)}
+@media(max-width:800px){.split,.eco,.cols{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+.eco{grid-template-columns:1fr 1fr;max-width:720px;margin-inline:auto}
 @media(max-width:800px){.eco{grid-template-columns:1fr}}
 </style>
 </head>
@@ -106,49 +101,44 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 <nav aria-label="주 메뉴"><a href="#eco">친환경</a><a href="#brand">브랜드</a><a href="#film">영상</a><a href="#shop">구매하기</a><a href="#contact">제휴 문의</a></nav>
 </div></header>
 <main id="main">
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="wrap split">
 <div>
-<div class="eyebrow">PREMIUM WATER · ZERO TO ZERO</div>
-<h1 lang="en"><span><i>Pure by</i></span><span><i>Nature.</i></span></h1>
-<p class="say">엄마, 이 물은<br>지구에도 좋대!</p>
-<p>자연을 생각하는 프리미엄 생수, 제로투제로.</p>
-<div class="btns"><a class="btn fill" href="#shop">구매하기</a><a class="btn" href="#brand">브랜드 이야기</a></div>
+<p class="pure" lang="en">Pure by Nature.</p>
+<h1>엄마, 이 물은<br><em>지구에도 좋대!</em></h1>
+<p class="lead">자연을 생각하는 프리미엄 생수, 제로투제로.</p>
+<ul class="tags"><li>무라벨</li><li>지하 300m 심층암반수</li></ul>
+<div class="btns"><a class="btn fill" href="#shop">구매하기</a><a class="btn" href="#eco">지구를 위한 선택</a></div>
 </div>
-<div class="arch"><img src="images/family.jpg" alt="풀밭에서 물병을 들고 함께 웃는 가족 (연출 이미지)"></div>
+<div class="photo"><img src="images/family.jpg" alt="풀밭에서 물병을 들고 함께 웃는 가족 (연출 이미지)"></div>
 </div></section>
 
-<section id="eco"><div class="wrap">
+<section id="eco" class="center"><div class="wrap">
 <div class="eyebrow">ECO CHOICE</div>
 <h2>한 병의 선택이<br>지구의 내일을 바꿉니다.</h2>
-<p>물맛은 더 깨끗하게, 지구의 부담은 더 가볍게.</p>
+<p class="lead">물맛은 더 깨끗하게, 지구의 부담은 더 가볍게.</p>
 <div class="eco">
-<article class="rv"><h3>라벨 없는 병</h3><p>라벨 없이, 물만 담백하게.</p></article>
-<article class="rv"><h3>다음 세대까지</h3><p>자연과 사람 그리고 다음 세대를 생각합니다.</p></article>
+<article class="rv"><strong lang="en">0 Label</strong><h3>라벨 없는 병</h3><p>라벨 없이, 물만 담백하게.</p></article>
+<article class="rv"><strong lang="en">Next</strong><h3>다음 세대까지</h3><p>자연과 사람 그리고 다음 세대를 생각합니다.</p></article>
 </div>
 </div></section>
 
-<section class="depth dark" aria-label="수원지">
-<div class="stage">
-<img src="images/mountain.jpg" alt="">
-<div class="shade"></div>
-<div class="steps">
-<div class="on"><div class="eyebrow">THE SOURCE</div><h2>축령산의 깊은 곳에서,<br>맑음을 담다</h2><p>아래로 천천히 내려가 보세요 ↓</p></div>
-<div><h2>자연이 걸러낸<br>지하 300미터 심층암반수</h2></div>
-<div><h2>깔끔한 맛,<br>부드러운 목넘김</h2></div>
-</div>
-<div class="gauge" aria-hidden="true"><i></i><b>0m</b></div>
-</div>
-</section>
+<section class="blue" id="source"><div class="wrap">
+<div class="eyebrow">THE SOURCE</div>
+<h2>축령산의 깊은 곳에서,<br>맑음을 담다</h2>
+<p class="big" aria-label="지하 300미터"><span id="count">300</span><small>m</small></p>
+<div class="cols"><p>자연이 걸러낸 지하 300미터 심층암반수</p><p>깔끔한 맛, 부드러운 목넘김</p></div>
+<div class="window rv"><img src="images/mountain.jpg" alt="구름이 걸린 푸른 산" loading="lazy"></div>
+</div></section>
 
-<section id="brand"><div class="wrap split">
-<div class="arch leaf rv"><img src="images/leaf-bottle.jpg" alt="나뭇잎 사이에 놓인 제로투제로 생수병" loading="lazy"></div>
+<section id="brand" class="tint"><div class="wrap split">
+<div class="photo leaf rv"><img src="images/leaf-bottle.jpg" alt="나뭇잎 사이에 놓인 제로투제로 생수병" loading="lazy"></div>
 <div class="rv">
 <div class="eyebrow">OUR PHILOSOPHY</div>
 <h2>가족을 생각하는 물,<br>자연을 생각하는 선택.</h2>
-<div class="lines">
-<p>매일 마시는 물이니까, 담는 그릇까지 생각했습니다.</p>
-<p>꾸밈은 덜고, 식탁에 두고 싶은 모습만 남겼습니다.</p>
-</div>
+<ul class="facts">
+<li>매일 마시는 물이니까, 담는 그릇까지 생각했습니다.</li>
+<li>꾸밈은 덜고, 식탁에 두고 싶은 모습만 남겼습니다.</li>
+</ul>
 </div>
 </div></section>
 
@@ -160,7 +150,7 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 <article class="row rv"><small>03 / DESIGN</small><h3>프리미엄 디자인</h3><p>집에서도, 라운지와 행사장에서도 자연스럽게.</p></article>
 </div></section>
 
-<section id="film"><div class="wrap">
+<section id="film" class="tint"><div class="wrap">
 <div class="eyebrow">BRAND FILM</div>
 <h2>영상으로 만나는 제로투제로</h2>
 <div class="video rv"><a href="https://youtu.be/jXzfglk-MMA" target="_blank" rel="noopener" aria-label="제로투제로 홍보영상 유튜브에서 재생"><img src="images/film.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></a></div>
@@ -171,16 +161,16 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 <div class="rv">
 <div class="eyebrow">OFFICIAL SHOP</div>
 <h2>오늘의 한 병,<br>제로투제로.</h2>
-<p>공식 판매처에서 만나보세요.</p>
+<p class="lead">공식 판매처에서 만나보세요.</p>
 <div class="btns">
 <a class="btn fill" href="https://m.smartstore.naver.com/zerotozeropremiumwater" target="_blank" rel="noopener">네이버 스마트스토어에서 구매</a>
 <a class="btn" href="https://link.coupang.com/a/inWISg0WZM" target="_blank" rel="noopener">쿠팡에서 구매</a>
 </div>
 </div>
-<div class="arch rv"><img src="images/bottle.jpg" alt="대리석 위에 민트와 함께 놓인 무라벨 생수병" loading="lazy"></div>
+<div class="photo rv"><img src="images/bottle.jpg" alt="대리석 위에 민트와 함께 놓인 무라벨 생수병" loading="lazy"></div>
 </div></section>
 
-<section id="contact" class="contact dark"><div class="wrap rv">
+<section id="contact" class="deep center"><div class="wrap rv">
 <div class="eyebrow">PARTNERSHIP</div>
 <h2>제로투제로와 함께할 곳을 찾습니다.</h2>
 <ul class="tags"><li>산후조리원</li><li>호텔</li><li>기업</li><li>행사</li><li>유통</li></ul>
@@ -197,17 +187,12 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 </div></footer>
 <script>
 document.documentElement.classList.add('js');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-const depth=document.querySelector('.depth'),steps=[...document.querySelectorAll('.steps>div')],meter=document.querySelector('.gauge b');
-function onScroll(){
-  const r=depth.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
-  depth.style.setProperty('--p',p);
-  meter.textContent=Math.round(p*300)+'m';
-  const i=Math.min(steps.length-1,Math.floor(p*steps.length));
-  steps.forEach((s,n)=>s.classList.toggle('on',n===i));
-}
-addEventListener('scroll',onScroll,{passive:true});onScroll();
+const count=document.getElementById('count');
+if(!still)new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();let t0;
+  requestAnimationFrame(function tick(t){t0??=t;const p=Math.min(1,(t-t0)/1500);count.textContent=Math.round(300*(1-(1-p)**3));if(p<1)requestAnimationFrame(tick)})},{threshold:.5}).observe(count);
 if(location.protocol.startsWith('http'))document.querySelector('.video').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/jXzfglk-MMA" title="제로투제로 홍보영상" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>';
 </script>
 </body>
